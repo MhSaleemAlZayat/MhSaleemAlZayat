@@ -2,7 +2,7 @@
 
 # 🐳 `mhsaleemalzayat/architect:latest`
 
-### **Mouhamed Saleem Al-Zayat** — Senior Software Engineer & Technical Architect
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0284C7,100:0EA5E9&height=175&section=header&text=Mouhamed%20Saleem%20Al-Zayat&fontSize=36&fontColor=FFFFFF&fontAlignY=38&desc=Senior%20Software%20Engineer%20%E2%80%A2%20Technical%20Architect%20%&descSize=16&descAlignY=62&animation=fadeIn" width="100%" alt="Header Banner" />
 
 <a href="https://alzayat.dev">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=3200&pause=1000&color=0EA5E9&center=true&vCenter=true&width=780&lines=docker+run+--rm+-it+mhsaleemalzayat%2Farchitect%3Adotnet8;Exorcising+WCF+Monoliths+Into+.NET+8+Containers...;10%2C000%2B+msg%2Fsec+Pipelines+%40+%3C1ms+Parsing+Latency;Clean+Architecture+%E2%80%A2+Redis+Streams+%E2%80%A2+Docker+%26+K8s" alt="Typing SVG" />
@@ -15,7 +15,6 @@
 [![Email](https://img.shields.io/badge/Email-Let's_Talk-10B981?style=for-the-badge&logo=minutemailer&logoColor=white)](mailto:mh.saleem.alzayat@hotmail.com)
 ![Location](https://img.shields.io/badge/Cairo,_EG-Remote_Global-334155?style=for-the-badge&logo=earth&logoColor=38BDF8)
 
-*_"Works on my machine? Great—let's strip out root access, pass a government security audit, containerize it on `.NET 8`, and ship the machine with zero downtime."_*
 
 </div>
 
