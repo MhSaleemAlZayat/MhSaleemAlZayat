@@ -10,11 +10,10 @@
 
 <br/>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-alzayat.dev-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://alzayat.dev)
+[![Portfolio](https://img.shields.io/badge/Portfolio-alzayat.dev-0EA5E9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mhsaleemalzayat.github.io/MhSaleemAlZayat/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-MhSaleemAlZayat-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mhsaleemalzayat)
 [![Email](https://img.shields.io/badge/Email-Let's_Talk-10B981?style=for-the-badge&logo=minutemailer&logoColor=white)](mailto:mh.saleem.alzayat@hotmail.com)
 ![Location](https://img.shields.io/badge/Cairo,_EG-Remote_Global-334155?style=for-the-badge&logo=earth&logoColor=38BDF8)
-
 
 </div>
 
@@ -22,54 +21,19 @@
 
 ## 📦 `Dockerfile` — How This Engineer Is Built
 
-```dockerfile
-# syntax=docker/dockerfile:1.7
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS senior-architect
-
-LABEL maintainer="Mouhamed Saleem Al-Zayat <mh.saleem.alzayat@hotmail.com>" \
-      role="Senior Software Engineer & Technical Architect" \
-      uptime="10+ years shipping mission-critical enterprise & fintech systems" \
-      specialty="Zero-downtime exorcisms on legacy WCF & Web Forms monoliths"
-
-# Step 1: Purge legacy trauma before mounting Clean Architecture
-RUN rm -rf /legacy/4mb_viewstate_payloads \
-           /legacy/mystery_singleton_dbcontext \
-           /legacy/friday_5pm_manual_deploys \
- && install-stack --runtime=".NET 8 + C#" \
-                  --architecture="Clean Architecture + DDD + CQRS" \
-                  --streaming="Redis Streams + SignalR" \
-                  --containers="Docker + Kubernetes + Azure + AWS" \
-                  --workflows="Elsa Workflow + Agentic AI"
-
-# Step 2: Bake in production-verified benchmarks
-ENV PIPELINE_THROUGHPUT="10,000+ msg/sec (+45% boost)" \
-    PARSING_LATENCY="< 1ms @ 99.9% reliability" \
-    DB_READ_PRESSURE="-40% read load | -30% query latency" \
-    STORED_PROCS_TUNED="50+ across SQL Server, PostgreSQL & Oracle" \
-    SECURITY_CLEARANCE="Gov-Audit-Certified (OAuth2 / OIDC / G2G)"
-
-USER nonroot:architect
-EXPOSE 443 6379
-
-HEALTHCHECK --interval=30s --timeout=2s \
-  CMD curl -fsS https://alzayat.dev || exit 1
-
-ENTRYPOINT ["dotnet", "Modernize.Everything.dll", "--zero-disruption", "--no-drama"]
-```
-
 ---
 
 ## ⚡ Why `docker pull` Me? (`Before` vs. `After`)
 
-I walk into complex enterprise, fintech, and government systems where *"nobody knows how that service from 2011 works, please don't touch it"*—and turn them into fast, observable, containerized platforms **without breaking downstream consumers**.
+I walk into complex enterprise, fintech, and government systems where _"nobody knows how that service from 2011 works, please don't touch it"_—and turn them into fast, observable, containerized platforms **without breaking downstream consumers**.
 
-| Legacy Symptom (`Exit Code 137`) | After `docker compose up` With Me |
-| :--- | :--- |
-| 🧟 **15-year-old WCF & Web Forms monolith** held together by tribal knowledge | Swapped mid-flight into containerized **.NET 8** APIs on **Docker & Kubernetes** with zero downstream disruption |
-| 🐢 **"Real-time" market feeds** lagging like a history documentary | **10,000+ msg/sec** Pub/Sub pipelines on **Redis Streams + SignalR** with **`< 1 ms`** parsing & **~45% higher throughput** |
-| 🔥 **Database CPU pinned at 99%** every Monday at 9:01 AM | Non-blocking async I/O, smart caching (**-40% DB read load**), and **50+ stored procedures** tuned until they confess |
-| 🚨 **60-page security audit PDF** blocking production go-live | Hardened **OAuth2 / OIDC / IdentityServer4** SSO, G2G data exchange & **official third-party security certification** |
-| 🔌 **On-prem hardware** refusing to talk to modern cloud APIs | Self-deploying background sync bridges connecting **biometric fingerprint devices** straight to **Azure** microservices |
+| Legacy Symptom (`Exit Code 137`)                                              | After `docker compose up` With Me                                                                                           |
+| :---------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| 🧟 **15-year-old WCF & Web Forms monolith** held together by tribal knowledge | Swapped mid-flight into containerized **.NET 8** APIs on **Docker & Kubernetes** with zero downstream disruption            |
+| 🐢 **"Real-time" market feeds** lagging like a history documentary            | **10,000+ msg/sec** Pub/Sub pipelines on **Redis Streams + SignalR** with **`< 1 ms`** parsing & **~45% higher throughput** |
+| 🔥 **Database CPU pinned at 99%** every Monday at 9:01 AM                     | Non-blocking async I/O, smart caching (**-40% DB read load**), and **50+ stored procedures** tuned until they confess       |
+| 🚨 **60-page security audit PDF** blocking production go-live                 | Hardened **OAuth2 / OIDC / IdentityServer4** SSO, G2G data exchange & **official third-party security certification**       |
+| 🔌 **On-prem hardware** refusing to talk to modern cloud APIs                 | Self-deploying background sync bridges connecting **biometric fingerprint devices** straight to **Azure** microservices     |
 
 ---
 
@@ -105,16 +69,6 @@ flowchart LR
 ```
 
 ---
-
-## 🚢 `docker ps` — Battle-Tested Production Containers
-
-```text
-CONTAINER ID   IMAGE                                   STATUS                    THROUGHPUT / SLA         NAMES
-a8f4c10k999    alzayat/market-firehose:redis-signalr   Up (99.9% healthy)        10,000+ msg/s (<1ms)     beltone-fintech-pipeline
-e8d2gaca008    alzayat/monolith-exorcist:dotnet8-k8s   Up (Gov-Audit-Certified)  Zero-Downtime Cutover    gaca-moss-modernization
-c3b7ooops01    alzayat/biometric-cloud-bridge:azure    Up (SSO + RBAC Active)    On-Prem <-> Cloud Sync   ooops-microservices
-d6m9citizen    alzayat/ddd-workflow-engine:clean       Up (Multi-Directorate)    End-to-End Supervised    moss-citizen-intake
-```
 
 <details open>
 <summary><b>🔥 Click to inspect container specs & case studies</b></summary>
@@ -161,22 +115,10 @@ d6m9citizen    alzayat/ddd-workflow-engine:clean       Up (Multi-Directorate)   
 
 ---
 
-## 📜 `docker logs --tail 5` — Unsolicited Architectural Truths
-
-```log
-[WARN]  A "microservice" sharing database tables with six other services is just a monolith with extra network bills.
-[PERF]  If your market-data feed takes 400ms to deliver a price tick, that's not real-time—that's a history documentary.
-[INFO]  Legacy WCF code isn't evil; it paid the company's bills for a decade. Respect it, wrap it in dual-emission adapters, and strangle-fig it cleanly.
-[CRIT]  Injecting DbContext directly into a UI layer triggers an automatic "Request Changes" faster than a <1ms Redis Stream read.
-[OK]    From Palm PDA warehouse scanners to Kubernetes & Agentic AI—hype cycles come and go, clean domain boundaries outlive them all.
-```
-
----
-
 <div align="center">
 
 ### 🤝 `docker network connect` — Available for Freelance Architecture, `.NET` Modernization & Senior Roles
 
-**[🌐 Explore Full Case Studies & Engineering Blog at alzayat.dev →](https://alzayat.dev)**
+**[🌐 Explore Full Case Studies & Engineering Blog at alzayat.dev →](https://mhsaleemalzayat.github.io/MhSaleemAlZayat/)**
 
 </div>
