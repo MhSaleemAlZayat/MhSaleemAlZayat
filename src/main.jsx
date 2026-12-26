@@ -37,6 +37,46 @@ function Header({ mode, setMode }) {
   return <header className="site-header"><a className="brand" href="#top" aria-label="Mouhamed Al-Zayat home"><span className="brand-mark">Mh<span>.</span></span><span className="brand-name">Mouhamed Saleem Al-Zayat<small>Software engineer & architect</small></span></a><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button><nav className={open ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">{[['Work', '#work'], ['About', '#about'], ['Writing', '#writing'], ['Contact', '#contact']].map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}<ThemeControl mode={mode} setMode={setMode} /></nav></header>;
 }
 
+const skillCards = [
+  { label: '01 / MODERNIZATION', level: 'ARCHITECTURE', title: '.NET systems, renewed.', copy: 'Move legacy WCF and Web Forms platforms toward maintainable .NET APIs and event-driven services.', proof: '.NET 8 · Docker · Kubernetes', visual: 'modernization' },
+  { label: '02 / PUBLIC SECTOR', level: 'TECHNICAL LEAD', title: 'Government services, connected.', copy: 'Design secure workflows and Government-to-Government integrations around real operational needs.', proof: 'G2G · workflow · compliance', visual: 'government' },
+  { label: '03 / DISTRIBUTED SYSTEMS', level: 'HIGH THROUGHPUT', title: 'Real-time, at scale.', copy: 'Separate parsing, transformation, routing, and delivery for responsive market-data systems.', proof: '10K+ messages / second', visual: 'realtime' },
+  { label: '04 / DOMAIN DESIGN', level: 'HANDS-ON', title: 'Complex rules, made clear.', copy: 'Model policy-heavy processes with explicit domain boundaries, workflows, and auditable decisions.', proof: 'DDD · CQRS · 14-step workflow', visual: 'workflow' },
+];
+
+function SkillDeck() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = window.setInterval(() => setActive(index => (index + 1) % skillCards.length), 3600);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+  return <div className="landing-art skill-deck" aria-label="A rotating deck of Mouhamed's expertise">
+    <div className="deck-orbit" aria-hidden="true" />
+    <div className="deck-spark deck-spark-one" aria-hidden="true">✳</div>
+    <div className="deck-spark deck-spark-two" aria-hidden="true">✦</div>
+    <div className="skill-deck-stage" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      {skillCards.map((card, index) => {
+        const depth = (index - active + skillCards.length) % skillCards.length;
+        return <article key={card.label} className={`skill-screen skill-screen-${card.visual} ${depth === 0 ? 'is-front' : ''}`} style={{ zIndex: skillCards.length - depth, transform: `translate3d(${depth * 8}px, ${depth * 16}px, ${-depth * 18}px) scale(${1 - depth * 0.035}) rotate(${depth ? (depth % 2 ? 1 : -1) : 0}deg)` }} tabIndex={0} aria-label={`${card.label}: ${card.title}`} onMouseEnter={() => { setActive(index); setPaused(true); }} onFocus={() => { setActive(index); setPaused(true); }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
+          <div className="skill-screen-top"><span>{card.label}</span><span>{card.level}</span></div>
+          <h2>{card.title}</h2>
+          <p>{card.copy}</p>
+          <div className={`skill-screen-art art-${card.visual}`} aria-hidden="true">
+            {card.visual === 'modernization' && <div className="deck-flow"><span>WCF</span><i>→</i><span>.NET API</span><i>→</i><span>CLOUD</span></div>}
+            {card.visual === 'government' && <div className="deck-network"><b>MOSS</b><i /><b>G2G</b><i /><b>GACA</b></div>}
+            {card.visual === 'realtime' && <div className="deck-stream">{[18, 35, 25, 48, 31, 56, 41, 63, 29, 51, 38, 68, 43, 58, 33, 48].map((height, bar) => <i key={bar} style={{ height: `${height}%`, '--bar-delay': `${bar * -80}ms` }} />)}</div>}
+            {card.visual === 'workflow' && <div className="deck-steps"><b>REGISTER</b><i>→</i><b>REVIEW</b><i>→</i><b>DECIDE</b></div>}
+          </div>
+          <div className="skill-screen-proof"><span>{card.proof}</span><span>↗</span></div>
+        </article>;
+      })}
+    </div>
+    <div className="skill-deck-controls" aria-label="Choose an expertise screen">{skillCards.map((card, index) => <button key={card.label} className={index === active ? 'active' : ''} onClick={() => { setActive(index); setPaused(true); }} onMouseEnter={() => { setActive(index); setPaused(true); }} aria-label={`Show ${card.title}`} aria-pressed={index === active} />)}</div>
+  </div>;
+}
+
 function ProjectCard({ project, onOpen }) {
   return <button className={`project-card ${project.color}`} onClick={() => onOpen(project)} aria-label={`Read case study: ${project.title}`}><div className="card-topline"><span>{project.number} / CASE STUDY</span><ArrowUpRight size={19} /></div><div className="project-art" aria-hidden="true"><div className="art-window"><i /><i /><i /><span>{project.number === '04' ? 'STREAM → EVENT → LIVE' : project.number === '03' ? 'CITIZEN → REVIEW → APPROVAL' : project.number === '02' ? 'REGISTER → REVIEW → DECIDE' : 'API → VERSION → CONTRACT'}</span></div><div className="art-orbit" /></div><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p className="card-summary">{project.summary}</p><div className="tag-list">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div><div className="card-metric"><span>{project.metric}</span><ArrowRight size={16} /></div></button>;
 }
@@ -53,7 +93,69 @@ function App() {
   const openProject = project => setActiveProject({ ...project, markdown: projectFiles[`../content/projects/${project.slug}.md`]?.default || '' });
   return <><a className="skip-link" href="#main">Skip to content</a><Header mode={mode} setMode={setMode} />
     <main id="main">
-      <section className="hero section-wrap" id="top"><div className="hero-copy"><p className="availability"><span /> CAIRO, EGYPT</p><h1>Building software<br />that <span className="highlight-word">moves</span><br />things forward<span className="period">.</span></h1><p className="hero-intro">I’m Mouhamed — a senior software engineer and architect. I modernize complex systems and turn real-world constraints into dependable digital products.</p><div className="hero-actions"><a className="button button-dark" href="#work">Explore selected work <ArrowDown size={16} /></a><a className="text-link" href="mailto:mh.saleem.alzayat@hotmail.com">Let’s talk <ArrowUpRight size={16} /></a></div><div className="hero-proof"><span><b>20+</b> platforms modernized</span><span><b>10+</b> HLDs authored</span><span><b>100+</b> peer reviews</span></div></div><div className="hero-visual"><div className="visual-stamp">ENGINEERING<br />WITH INTENT <span>✳</span></div><div className="portrait-frame"><img src="https://raw.githubusercontent.com/MhSaleemAlZayat/MhSaleemAlZayat/main/content/my%20pic.jpg" alt="Mouhamed Saleem Housin Al-Zayat" /><div className="portrait-label"><span>THE PERSON BEHIND THE SYSTEMS</span><ArrowDown size={15} /></div></div><div className="floating-chip chip-one"><Code2 size={15} /> .NET · CLOUD · SYSTEMS</div><div className="floating-chip chip-two"><span className="pulse-dot" /> Building since 2006</div><div className="visual-scribble" aria-hidden="true">✳</div></div><a className="scroll-cue" href="#work">SCROLL TO EXPLORE <ArrowDown size={14} /></a></section>
+<section className="hero section-wrap" id="top">
+        <div className="hero-copy">
+          <p className="availability"><span /> CAIRO, EGYPT</p>
+          <h1>Building software<br />that <span className="highlight-word">moves</span><br />things forward<span className="period">.</span></h1>
+          <p className="hero-intro">I’m Mouhamed — a senior software engineer and architect. I modernize complex systems and turn real-world constraints into dependable digital products.</p>
+          <div className="hero-actions">
+            <a className="button button-dark" href="#work">Explore selected work <ArrowDown size={16} /></a>
+            <a className="text-link" href="mailto:mh.saleem.alzayat@hotmail.com">Let’s talk <ArrowUpRight size={16} /></a>
+          </div>
+          <div className="hero-proof">
+            <span><b>20+</b> platforms modernized</span>
+            <span><b>10+</b> HLDs authored</span>
+            <span><b>100+</b> peer reviews</span>
+          </div>
+        </div>
+        <SkillDeck />
+        <div className="hero-expertise" aria-label="Areas of expertise">
+          <div className="hero-reference-content">
+            <div className="hero-expertise-eyebrow"><span /> SOFTWARE ARCHITECTURE / 01</div>
+            <h2>From architecture<br />to <span>production.</span></h2>
+            <p className="hero-expertise-copy">Hands-on modernization and technical leadership for government, financial technology, and enterprise platforms.</p>
+            <div className="hero-tags">
+              <span>TECHNICAL LEAD</span>
+              <span>.NET MODERNIZATION</span>
+              <span>GOVERNMENT & G2G</span>
+              <span>DISTRIBUTED SYSTEMS</span>
+              <span>REACT · ANGULAR</span>
+            </div>
+            <div className="hero-levels">
+              <div><strong>20+</strong><span>platforms modernized</span></div>
+              <div><strong>10+</strong><span>HLDs authored</span></div>
+              <div><strong>10K+</strong><span>messages / second</span></div>
+            </div>
+          </div>
+          <div className="hero-expertise-top"><span>CORE EXPERTISE</span><span>CAIRO · GLOBAL DELIVERY</span></div>
+          <h2>Complex systems.<br /><span>Clear direction.</span></h2>
+          <p className="hero-expertise-intro">From architecture decisions to production delivery, I work across the hard parts that make enterprise software dependable.</p>
+          <div className="hero-expertise-list">
+            <article className="hero-expertise-item">
+              <span className="expertise-number">01</span>
+              <div><h3>Enterprise architecture</h3><p>Clean Architecture · DDD · HLD</p></div>
+              <span className="expertise-level">LEAD</span>
+            </article>
+            <article className="hero-expertise-item">
+              <span className="expertise-number">02</span>
+              <div><h3>Government transformation</h3><p>G2G integration · workflow design</p></div>
+              <span className="expertise-level">DESIGN</span>
+            </article>
+            <article className="hero-expertise-item">
+              <span className="expertise-number">03</span>
+              <div><h3>Distributed systems</h3><p>Event-driven · Redis · SignalR</p></div>
+              <span className="expertise-level">10K+ MSG/S</span>
+            </article>
+            <article className="hero-expertise-item">
+              <span className="expertise-number">04</span>
+              <div><h3>Full-stack delivery</h3><p>.NET · React · Angular · cloud</p></div>
+              <span className="expertise-level">HANDS-ON</span>
+            </article>
+          </div>
+          <div className="hero-expertise-footer"><span>ARCHITECT</span><span>TECHNICAL LEAD</span><span>BUILDER</span></div>
+        </div>
+        <a className="scroll-cue" href="#work">SCROLL TO EXPLORE <ArrowDown size={14} /></a>
+      </section>
 
       <section className="proof-strip"><div><span className="proof-icon"><BriefcaseBusiness size={17} /></span><span>PUBLIC SECTOR</span><i>✳</i><span>FINTECH</span><i>✳</i><span>HEALTHCARE</span><i>✳</i><span>ENTERPRISE</span></div></section>
 
