@@ -34,7 +34,7 @@ function ThemeControl({ mode, setMode }) {
 
 function Header({ mode, setMode }) {
   const [open, setOpen] = useState(false);
-  return <header className="site-header"><a className="brand" href="#top" aria-label="Mouhamed Al-Zayat home"><span className="brand-mark">M<span>.</span></span><span className="brand-name">Mouhamed Al-Zayat<small>Software engineer & architect</small></span></a><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button><nav className={open ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">{[['Work', '#work'], ['About', '#about'], ['Writing', '#writing'], ['Contact', '#contact']].map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}<ThemeControl mode={mode} setMode={setMode} /></nav></header>;
+  return <header className="site-header"><a className="brand" href="#top" aria-label="Mouhamed Al-Zayat home"><span className="brand-mark">Mh<span>.</span></span><span className="brand-name">Mouhamed Saleem Al-Zayat<small>Software engineer & architect</small></span></a><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X /> : <Menu />}</button><nav className={open ? 'main-nav open' : 'main-nav'} aria-label="Main navigation">{[['Work', '#work'], ['About', '#about'], ['Writing', '#writing'], ['Contact', '#contact']].map(([label, href]) => <a key={label} href={href} onClick={() => setOpen(false)}>{label}</a>)}<ThemeControl mode={mode} setMode={setMode} /></nav></header>;
 }
 
 function ProjectCard({ project, onOpen }) {
