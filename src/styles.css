@@ -10,3 +10,5 @@
 .hero{padding-top:10px}
 .hero-visual{bottom:50px}
 @media(max-width:640px){.main-nav>a{font-size:15px;font-weight:600}.hero{padding-top:10px}.hero-visual{bottom:auto}}
+.timeline-node{animation:timeline-node-blink 1.5s ease-in-out infinite}
+@keyframes timeline-node-blink{0%,100%{opacity:.4;transform:scale(.88)}50%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 4px var(--accent))}}
